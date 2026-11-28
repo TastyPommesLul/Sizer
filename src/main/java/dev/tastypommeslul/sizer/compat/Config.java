@@ -50,6 +50,10 @@ public class Config {
     @LatticeWidgetButton
     @Expose public boolean aprilFools = false;
 
+    @LatticeOption(title = "sizer.camera", description = "!!.description")
+    @LatticeWidgetButton
+    @Expose public boolean camera = false;
+
     @LatticeOption(title = "sizer.use_different_values", description = "!!.description")
     @LatticeShowIf(function = "isEnabled", frequency = LatticeDynamicFrequency.EVERY_TICK)
     @LatticeWidgetButton

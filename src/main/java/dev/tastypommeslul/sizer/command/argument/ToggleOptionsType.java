@@ -12,6 +12,7 @@ public class ToggleOptionsType implements ArgumentType<ToggleOptions> {
             case "useDifferentValues", "use_different_values" -> ToggleOptions.USE_DIFFERENT_VALUES;
             case "aprilfools", "april_fools" -> ToggleOptions.APRIL_FOOLS;
             case "everyone" -> ToggleOptions.EVERYONE;
+            case "camera" -> ToggleOptions.CAMERA;
             default -> throw CommandSyntaxException.BUILT_IN_EXCEPTIONS.dispatcherUnknownArgument().createWithContext(reader);
         };
     }

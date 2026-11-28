@@ -6,7 +6,8 @@ public enum ToggleOptions {
     ENABLED,
     USE_DIFFERENT_VALUES,
     APRIL_FOOLS,
-    EVERYONE;
+    EVERYONE,
+    CAMERA;
 
     public void toggleConfigValue() {
         switch (this) {
@@ -14,6 +15,7 @@ public enum ToggleOptions {
             case USE_DIFFERENT_VALUES -> SizerClient.config.useDifferentValues = !SizerClient.config.useDifferentValues;
             case EVERYONE -> SizerClient.config.everyone = !SizerClient.config.everyone;
             case APRIL_FOOLS -> SizerClient.config.aprilFools = !SizerClient.config.aprilFools;
+            case CAMERA -> SizerClient.config.camera = !SizerClient.config.camera;
         }
     }
 
@@ -23,6 +25,7 @@ public enum ToggleOptions {
             case USE_DIFFERENT_VALUES -> SizerClient.config.useDifferentValues;
             case EVERYONE -> SizerClient.config.everyone;
             case APRIL_FOOLS -> SizerClient.config.aprilFools;
+            case CAMERA -> SizerClient.config.camera;
         };
     }
 

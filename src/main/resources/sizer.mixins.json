@@ -6,7 +6,8 @@
   "mixins": [
   ],
   "client": [
-    "MixinAvatarRenderer"
+    "MixinAvatarRenderer",
+    "MixinCamera"
   ],
   "injectors": {
     "defaultRequire": 1
