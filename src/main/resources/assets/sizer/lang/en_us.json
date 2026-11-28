@@ -13,6 +13,9 @@
   "sizer.april_fools": "April Fools",
   "sizer.april_fools.description": "Whether to enable the april fools update. (flips the player on its head)",
 
+  "sizer.camera": "Camera Height Change",
+  "sizer.camera.description": "Whether to change the Camera's Height based on the scale",
+
   "sizer.use_different_values": "Use Different Values",
   "sizer.use_different_values.description": "Whether to use different values for all axes. (x, y, z)",
 

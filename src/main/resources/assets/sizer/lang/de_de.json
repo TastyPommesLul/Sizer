@@ -13,6 +13,9 @@
   "sizer.april_fools": "Aprilscherz",
   "sizer.april_fools.description": "Aktiviert das Aprilscherz-Update (stellt den Spieler auf den Kopf).",
 
+  "sizer.camera": "Kamera Höhen veränderung",
+  "sizer.camera.description": "Legt fest, ob die Kamera sich in der Höhe verändern soll.",
+
   "sizer.use_different_values": "Separate Werte nutzen",
   "sizer.use_different_values.description": "Legt fest, ob verschiedene Werte für alle Achsen (X, Y, Z) genutzt werden sollen.",
 
