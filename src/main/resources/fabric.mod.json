@@ -8,7 +8,11 @@
   "authors": [
     "TastyPommesLul"
   ],
-  "contact": {},
+  "contact": {
+    "email": "contact@tastypommeslul.dev",
+    "issues": "https://github.com/TastyPommesLul/Sizer/issues",
+    "sources": "https://github.com/TastyPommesLul/Sizer"
+  },
 
   "license": "MIT",
   "icon": "assets/sizer/icon.png",

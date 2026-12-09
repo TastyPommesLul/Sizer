@@ -1,8 +1,10 @@
 package dev.tastypommeslul.sizer.command.argument;
 
 import dev.tastypommeslul.sizer.SizerClient;
+import net.minecraft.util.StringRepresentable;
+import org.jspecify.annotations.NonNull;
 
-public enum ToggleOptions {
+public enum ToggleOptions implements StringRepresentable {
     ENABLED,
     USE_DIFFERENT_VALUES,
     APRIL_FOOLS,
@@ -33,5 +35,10 @@ public enum ToggleOptions {
     @Override
     public String toString() {
         return name().toLowerCase();
+    }
+
+    @Override
+    public @NonNull String getSerializedName() {
+        return toString();
     }
 }

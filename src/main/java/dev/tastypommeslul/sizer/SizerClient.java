@@ -5,6 +5,11 @@ import com.google.gson.GsonBuilder;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.moulberry.lattice.Lattice;
 import com.moulberry.lattice.element.LatticeElements;
+//? if >=26.4 {
+//import dev.tastypommeslul.sizer.command.argument.ToggleOptionsType_26_4;
+//import net.minecraft.core.Registry;
+//import net.minecraft.core.registries.BuiltInRegistries;
+//?}
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -39,6 +44,13 @@ public class SizerClient implements ClientModInitializer {
         registerKeyBindings();
         registerKeyHandlers();
         loadConfig();
+        //? if >=26.4 {
+        /*Registry.register(
+                BuiltInRegistries.COMMAND_ARGUMENT_TYPE,
+                Identifier.fromNamespaceAndPath("sizer", "toggle_options"),
+                ToggleOptionsType_26_4.TYPE
+        );
+        *///?}
         try {
             elements = LatticeElements.fromAnnotations(Component.literal("Sizer Config"), config);
         } catch (Exception e) {

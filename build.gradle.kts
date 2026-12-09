@@ -1,5 +1,5 @@
 plugins {
-    id("net.fabricmc.fabric-loom") version "1.17-SNAPSHOT"
+    id("net.fabricmc.fabric-loom") version "1.19-SNAPSHOT"
     id("maven-publish")
 }
 
@@ -24,7 +24,7 @@ dependencies {
     implementation("net.fabricmc:fabric-loader:${property("deps.loader")}")
 
     implementation("net.fabricmc.fabric-api:fabric-api:${property("deps.fabric_api")}")
-    include(implementation("com.moulberry:lattice:2.2.0")!!)
+    include(implementation("com.moulberry:lattice:2.3.0")!!)
     implementation("com.terraformersmc:modmenu:${property("deps.modmenu")}")
 }
 
@@ -41,6 +41,12 @@ tasks.named<ProcessResources>("processResources") {
             "loader_version" to loaderVersion
         )
     }
+}
+
+tasks.register("runOneByOne") {
+    group = "fabric"
+    description = "Runs all configured versions one by one for testing"
+    dependsOn("runClient")
 }
 
 val targetJavaVersion = 25

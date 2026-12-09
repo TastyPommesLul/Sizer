@@ -18,6 +18,7 @@ public class MixinAvatarRenderer {
     private void scale(AvatarRenderState state, PoseStack poseStack, CallbackInfo ci) {
         if (SizerClient.config == null || !SizerClient.config.enabled) return;
         if (!SizerClient.config.everyone) {
+            assert Minecraft.getInstance().player != null;
             if (state.id != Minecraft.getInstance().player.getId()) return;
         }
         if (SizerClient.config.aprilFools) {

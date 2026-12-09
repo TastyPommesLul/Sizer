@@ -19,7 +19,10 @@ public class ToggleOptionsSuggestion implements SuggestionProvider<FabricClientC
         Arrays.stream(ToggleOptions.values()).toList().forEach(opt -> args.add(opt.toString()));
 
         for (String arg : args) {
-            builder.suggest(arg);
+            String input = context.getInput().replace("/sizer toggle ", "");
+            if (arg.startsWith(input) || input.isBlank()) {
+                builder.suggest(arg);
+            }
         }
 
         return builder.buildFuture();

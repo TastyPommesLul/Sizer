@@ -23,9 +23,11 @@ public class MultiVersionUtils {
     }
 
     public static InputConstants.Type getType() {
-        //? if 26.3 {
+        //? if >=26.3 {
         return InputConstants.Type.KEYBOARD;
         //?} else
         //return InputConstants.Type.KEYSYM;
     }
+
+
 }

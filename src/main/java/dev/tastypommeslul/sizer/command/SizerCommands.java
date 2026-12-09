@@ -4,6 +4,8 @@ import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.FloatArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
+//? if >=26.4
+//import dev.tastypommeslul.sizer.command.argument.ToggleOptionsType_26_4;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.network.chat.Component;
@@ -20,7 +22,12 @@ public class SizerCommands {
                     .then(ClientCommands.argument("scale", FloatArgumentType.floatArg(0.25f, 2f))
                             .executes(SizerCommands::executeSize)))
             .then(ClientCommands.literal("toggle")
-                    .then(ClientCommands.argument("toggle", new ToggleOptionsType())
+                    .then(ClientCommands.argument("toggle",
+                                    //? if <=26.3 {
+                                    new ToggleOptionsType()
+                                    //?} else
+                                    //new ToggleOptionsType_26_4().toBrigadier()
+                            )
                             .suggests(new ToggleOptionsSuggestion())
                             .executes(ctx -> {
                                 ToggleOptions opt = ctx.getArgument("toggle", ToggleOptions.class);
