@@ -3,10 +3,15 @@ mod.version = "1.4.3"
 deps.loader="0.20.1"
 mod.id = "sizer"
 
+releaseType = "release"
+
+publishVersions = "26.4"
+
 ["26.1"]
 deps.modmenu = "18.0.1"
 deps.fabric_api = "0.155.3+26.1.2"
 deps.minecraft = "26.1.2"
+modrinth.versions = "26.1, 26.1.1, 26.1.2"
 
 ["26.2"]
 deps.modmenu = "20.0.1"

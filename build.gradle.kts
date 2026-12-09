@@ -1,6 +1,7 @@
 plugins {
     id("net.fabricmc.fabric-loom") version "1.19-SNAPSHOT"
     id("maven-publish")
+    id("com.modrinth.minotaur") version "2.+"
 }
 
 version = "${property("mod.version")}+${sc.current.version}"
@@ -10,6 +11,15 @@ base.archivesName = property("mod.id").toString()
 val minecraftVersion = property("deps.minecraft").toString()
 val modVersion = property("mod.version").toString()
 val loaderVersion = property("deps.loader").toString()
+val minecraftVersions: List<String> = (findProperty("modrinth.versions") as String?)
+    ?.split(",")
+    ?.map { it.trim() }
+    ?: listOf(minecraftVersion)
+
+val publishVersions = (findProperty("publishVersions") as String?)
+    ?.split(",")
+    ?.map { it.trim() }
+    ?: listOf()
 
 
 repositories {
@@ -17,6 +27,27 @@ repositories {
         name = "Terraformers"
         url = uri("https://maven.terraformersmc.com/")
     }
+}
+
+modrinth {
+    token.set(providers.environmentVariable("MODRINTH_TOKEN")
+        .orElse(providers.gradleProperty("modrinthToken")))
+    projectId.set("sizer")
+    versionNumber.set("$modVersion+${sc.current.parsed.value}")
+    versionType.set(property("releaseType").toString())
+    uploadFile.set(tasks.jar)
+    gameVersions.set(minecraftVersions)
+    loaders.add("fabric")
+    rootProject.file("CHANGELOG.md").takeIf { it.exists() }?.let { changelog.set(it.readText()) }
+
+    dependencies {
+        required.project("fabric-api")
+        optional.project("modmenu")
+    }
+}
+
+tasks.named("modrinth") {
+    onlyIf { publishVersions.contains(sc.current.parsed.value.toString())}
 }
 
 dependencies {
